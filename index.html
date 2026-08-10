@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎓 Edexcel IAL Mathematics — 2021 Bundle</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: { fontFamily: { 'arabic': ['Cairo','sans-serif'], 'english': ['Inter','sans-serif'] } } }
+}
+</script>
+<style>
+*{box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;margin:0;background:#f8fafc;transition:background .3s}
+.dark body{background:#0f172a;color:#e2e8f0}
+body.en-mode{font-family:'Inter',sans-serif}
+.correct{background-color:#dcfce7!important;border-color:#16a34a!important}
+.dark .correct{background-color:#052e16!important;border-color:#16a34a!important}
+.incorrect{background-color:#fee2e2!important;border-color:#dc2626!important}
+.dark .incorrect{background-color:#450a0a!important;border-color:#dc2626!important}
+.timer-warning{color:#dc2626!important;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.5}}
+@media print{
+  .no-print{display:none!important}
+  .page-break{page-break-before:always}
+  body{padding-top:0;background:white}
+  .sidebar{display:none}
+  .main-container{margin:0!important}
+  .question-card{break-inside:avoid;box-shadow:none;border:1px solid #ccc}
+}
+.success-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-weight:bold;font-size:.875rem}
+.grade-excellent{background:#dcfce7;color:#166534}
+.grade-good{background:#fef3c7;color:#92400e}
+.grade-pass{background:#dbeafe;color:#1e40af}
+.grade-fail{background:#fee2e2;color:#991b1b}
+.question-card{
+  background:white;border-radius:10px;padding:14px 16px;margin-bottom:10px;
+  box-shadow:0 2px 6px rgba(0,0,0,.05);border-left:4px solid #6366f1;
+  transition:all .3s;font-size:.87rem;line-height:1.7;scroll-margin-top:80px;
+}
+.dark .question-card{background:#1e293b;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+[dir="rtl"] .question-card{border-left:none;border-right:4px solid #6366f1}
+.question-card:hover{box-shadow:0 4px 12px rgba(0,0,0,.09);transform:translateY(-1px)}
+.dark .question-card:hover{box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.marks-badge{display:inline-block;background:linear-gradient(135deg,#6366f1,#818cf8);color:white;padding:2px 8px;border-radius:10px;font-size:.66rem;font-weight:bold;margin-left:6px}
+.answer-input{border:2px solid #e5e7eb;border-radius:6px;padding:6px 10px;width:100%;max-width:320px;font-family:inherit;font-size:.82rem;transition:all .3s;background:white;color:#1f2937}
+.dark .answer-input{background:#0f172a;color:#e2e8f0;border-color:#334155}
+.answer-input:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.1)}
+.answer-input.is-correct{border-color:#16a34a;background:#f0fdf4}
+.answer-input.is-incorrect{border-color:#dc2626;background:#fef2f2}
+.dark .answer-input.is-correct{background:#052e16}
+.dark .answer-input.is-incorrect{background:#450a0a}
+.section-header{color:white;padding:12px 18px;border-radius:10px;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,.15);scroll-margin-top:60px}
+.section-header h2{margin:0;font-size:.95rem;font-weight:bold;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.paper-badge{display:inline-block;background:rgba(255,255,255,.25);padding:3px 10px;border-radius:8px;font-size:.72rem}
+.reveal-btn{background:linear-gradient(135deg,#6366f1,#818cf8);color:white;border:none;padding:3px 10px;border-radius:6px;cursor:pointer;font-size:.7rem;font-weight:600;transition:all .2s}
+.reveal-btn:hover{transform:scale(1.05);box-shadow:0 2px 8px rgba(99,102,241,.4)}
+.answer-box{background:linear-gradient(135deg,#e0e7ff,#c7d2fe);border:2px solid #6366f1;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:.8rem;color:#3730a3}
+.dark .answer-box{background:#312e81;border-color:#6366f1;color:#a5b4fc}
+.top-nav{position:fixed;top:0;left:0;right:0;background:white;box-shadow:0 2px 10px rgba(0,0,0,.1);z-index:200;padding:5px 10px;border-bottom:2px solid #e5e7eb}
+.dark .top-nav{background:#1e293b;border-bottom-color:#334155}
+.top-nav-container{max-width:1500px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.nav-title{font-weight:bold;color:#6366f1;font-size:.78rem;white-space:nowrap}
+.dark .nav-title{color:#818cf8}
+.nav-links{display:flex;gap:3px;flex-wrap:wrap}
+.nav-link{padding:3px 7px;background:#f3f4f6;color:#4b5563;border-radius:6px;text-decoration:none;font-size:.64rem;font-weight:600;transition:all .2s;white-space:nowrap}
+.dark .nav-link{background:#334155;color:#cbd5e1}
+.nav-link:hover{background:#e0e7ff;color:#6366f1}
+.dark .nav-link:hover{background:#312e81;color:#818cf8}
+.progress-container{flex:1;min-width:70px;max-width:180px;display:flex;align-items:center;gap:6px}
+.progress-bar-wrapper{flex:1;height:6px;background:#e5e7eb;border-radius:3px;overflow:hidden}
+.dark .progress-bar-wrapper{background:#334155}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,#6366f1,#818cf8);transition:width .3s;border-radius:3px}
+.progress-text{font-size:.66rem;color:#6b7280;font-weight:600;white-space:nowrap}
+.sidebar{position:fixed;top:55px;right:10px;width:235px;max-height:calc(100vh - 70px);overflow-y:auto;background:white;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.1);padding:10px;z-index:100;font-size:.66rem}
+.dark .sidebar{background:#1e293b;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+[dir="ltr"] .sidebar{right:auto;left:10px}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:2px}
+.dark .sidebar::-webkit-scrollbar-thumb{background:#475569}
+.sidebar-title{font-weight:bold;color:#6366f1;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid #e5e7eb;font-size:.74rem}
+.dark .sidebar-title{color:#818cf8;border-bottom-color:#334155}
+.sidebar-session{font-weight:bold;color:white;padding:4px 8px;margin:6px 0 3px;border-radius:6px;font-size:.68rem;background:#6366f1}
+.sidebar-link{display:flex;align-items:center;gap:4px;padding:2px 8px;color:#6b7280;text-decoration:none;border-radius:4px;font-size:.63rem;margin:1px 0;transition:all .2s}
+.dark .sidebar-link{color:#94a3b8}
+.sidebar-link:hover{background:#e0e7ff;color:#6366f1}
+.dark .sidebar-link:hover{background:#312e81;color:#818cf8}
+.sidebar-link.answered{font-weight:bold;color:#6366f1}
+.sidebar-link.correct::before{content:'✓';color:#16a34a;font-weight:bold}
+.sidebar-link.incorrect::before{content:'✗';color:#dc2626;font-weight:bold}
+body{padding-top:55px}
+@media(min-width:1350px){
+  .main-container{margin-right:255px;margin-left:16px}
+  [dir="ltr"] .main-container{margin-left:255px;margin-right:16px}
+}
+@media(max-width:1349px){.sidebar{display:none}}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:10px 0}
+.stat-card{background:white;border-radius:8px;padding:10px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.dark .stat-card{background:#1e293b}
+.stat-number{font-size:1.2rem;font-weight:bold;color:#6366f1}
+.dark .stat-number{color:#818cf8}
+.stat-label{font-size:.62rem;color:#6b7280}
+.dark .stat-label{color:#94a3b8}
+.btn-action{padding:8px 16px;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;border:none;transition:all .3s}
+.btn-action:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.btn-action:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.lang-switch{display:flex;gap:3px;border:2px solid #6366f1;border-radius:25px;padding:3px;background:white}
+.dark .lang-switch{background:#1e293b;border-color:#818cf8}
+.lang-btn{padding:4px 10px;border-radius:18px;cursor:pointer;font-weight:bold;transition:all .3s;border:none;font-size:.75rem;background:transparent;color:#6b7280}
+.dark .lang-btn{color:#94a3b8}
+.lang-btn.active{background:#6366f1;color:white}
+.svg-figure{background:#eef2ff;border:2px dashed #6366f1;border-radius:8px;padding:8px;margin:8px 0;text-align:center}
+.dark .svg-figure{background:#1e1b4b;border-color:#818cf8}
+.svg-figure svg{max-width:100%;height:auto}
+.svg-caption{font-size:.65rem;color:#4338ca;font-weight:600;margin-top:4px}
+.dark .svg-caption{color:#a5b4fc}
+.floating-nav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:white;border-radius:50px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:8px 16px;display:flex;gap:8px;z-index:100}
+.dark .floating-nav{background:#1e293b}
+.floating-btn{width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;font-size:1.1rem;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.floating-btn:hover{transform:scale(1.1)}
+.floating-btn.primary{background:#6366f1;color:white}
+.floating-btn.secondary{background:#f3f4f6;color:#4b5563}
+.dark .floating-btn.secondary{background:#334155;color:#e2e8f0}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#6366f1;color:white;padding:10px 20px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:1000;font-weight:600;font-size:.9rem;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-backdrop.show{opacity:1;pointer-events:auto}
+.modal-content{background:white;border-radius:16px;padding:24px;max-width:400px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.3);transform:scale(.9);transition:transform .3s}
+.dark .modal-content{background:#1e293b;color:#e2e8f0}
+.modal-backdrop.show .modal-content{transform:scale(1)}
+.timer-display{background:linear-gradient(135deg,#818cf8,#6366f1);color:white;padding:8px 20px;border-radius:50px;font-weight:bold;font-family:monospace;font-size:1.3rem;box-shadow:0 4px 12px rgba(99,102,241,.3)}
+.timer-display.warning{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 4px 12px rgba(220,38,38,.3);animation:pulse 1s infinite}
+.answered-counter{display:inline-block;background:#6366f1;color:white;padding:1px 6px;border-radius:10px;font-size:.6rem;margin-right:4px;min-width:16px;text-align:center}
+.data-table{border-collapse:collapse;margin:6px auto;font-size:.75rem}
+.data-table td,.data-table th{border:1px solid #94a3b8;padding:3px 8px;text-align:center}
+</style>
+</head>
+<body class="text-gray-800 min-h-screen">
+<nav class="top-nav no-print">
+  <div class="top-nav-container">
+    <div class="nav-title">🎓 Edexcel IAL Math 2021</div>
+    <div class="nav-links">
+      <a href="#d1" class="nav-link">🧩 D1</a>
+      <a href="#f3" class="nav-link">∂ F3</a>
+      <a href="#f1" class="nav-link">∑ F1</a>
+      <a href="#p4" class="nav-link">∫ P4</a>
+      <a href="#p3" class="nav-link">∫ P3</a>
+      <a href="#m1" class="nav-link">⚖️ M1</a>
+    </div>
+    <div class="progress-container">
+      <div class="progress-bar-wrapper"><div class="progress-bar-fill" id="progressBar" style="width:0%"></div></div>
+      <span class="progress-text" id="progressText">0%</span>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <div class="timer-display" id="timerDisplay">09:00:00</div>
+      <button onclick="toggleTimer()" id="timerToggle" class="floating-btn secondary no-print" title="إيقاف/تشغيل">⏸️</button>
+      <button onclick="scrollToTop()" class="floating-btn secondary no-print" title="الذهاب للأعلى">⬆️</button>
+      <button onclick="toggleDarkMode()" class="floating-btn secondary no-print" title="الوضع الليلي" id="darkModeBtn">🌙</button>
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLanguage('ar')" id="btn-ar">عربي</button>
+        <button class="lang-btn" onclick="setLanguage('en')" id="btn-en">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+<aside class="sidebar no-print" id="sidebar"></aside>
+<div class="main-container">
+  <div class="max-w-4xl mx-auto mb-3 text-center no-print" style="margin-top:12px;">
+    <div class="bg-white dark:bg-slate-800 p-3 rounded-xl shadow-md inline-block border-2 border-indigo-100">
+      <span class="text-gray-600 dark:text-gray-300 text-sm" id="time-label">⏱️ الوقت المتبقي:</span>
+    </div>
+  </div>
+  <div class="max-w-4xl mx-auto mb-3 no-print">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-number">6</div><div class="stat-label" id="st-papers">أوراق امتحانية</div></div>
+      <div class="stat-card"><div class="stat-number" id="total-questions-count">0</div><div class="stat-label" id="st-questions">سؤال</div></div>
+      <div class="stat-card"><div class="stat-number" id="answered-count">0</div><div class="stat-label" id="st-answered">مُجاب</div></div>
+      <div class="stat-card"><div class="stat-number">450</div><div class="stat-label" id="st-marks">درجة</div></div>
+    </div>
+  </div>
+  <div class="max-w-4xl mx-auto mb-3 flex flex-wrap gap-2 justify-center no-print">
+    <button onclick="toggleAllAnswers()" class="btn-action bg-indigo-600 hover:bg-indigo-700 text-white" id="btn-toggle">👁️ إظهار/إخفاء الإجابات</button>
+    <button onclick="window.print()" class="btn-action bg-gray-800 hover:bg-gray-900 text-white" id="btn-print">🖨️ طباعة</button>
+    <button onclick="expandAll()" class="btn-action bg-teal-600 hover:bg-teal-700 text-white" id="btn-expand">📂 فتح الكل</button>
+    <button onclick="collapseAll()" class="btn-action bg-amber-600 hover:bg-amber-700 text-white" id="btn-collapse">📁 طي الكل</button>
+    <button onclick="exportData()" class="btn-action bg-blue-600 hover:bg-blue-700 text-white" id="btn-export">💾 تصدير</button>
+    <button onclick="confirmReset()" class="btn-action bg-red-600 hover:bg-red-700 text-white" id="btn-reset">🔄 إعادة تعيين</button>
+  </div>
+  <header class="max-w-4xl mx-auto bg-white dark:bg-slate-800 p-4 rounded-xl shadow-md mb-4 border-r-4 border-indigo-600">
+    <div class="text-center">
+      <h1 class="text-lg md:text-xl font-bold text-gray-900 dark:text-gray-100 mb-1" id="h-title">🎓 Edexcel International Advanced Level Mathematics</h1>
+      <h2 class="text-sm text-indigo-600 font-semibold" id="h-sub">2021 Bundle — D1, F3, F1, P4, P3, M1</h2>
+      <p class="text-xs text-gray-600 dark:text-gray-400 mt-1" id="h-papers">6 Papers × 1h 30m | Total Marks: 450</p>
+      <p class="text-xs text-orange-600 mt-1 font-semibold" id="h-warn">⚠️ Calculators allowed | Formulae booklet provided</p>
+    </div>
+    <div class="mt-3 flex flex-wrap justify-center gap-3 text-xs text-gray-600 dark:text-gray-400">
+      <span>👤 <input type="text" id="studentName" class="border-b border-gray-400 bg-transparent w-24 text-center dark:text-gray-100" placeholder="الاسم" oninput="saveStudentInfo()"></span>
+      <span>🏫 <input type="text" id="studentClass" class="border-b border-gray-400 bg-transparent w-20 text-center dark:text-gray-100" placeholder="الشعبة" oninput="saveStudentInfo()"></span>
+      <span>📅 <input type="text" id="examDate" class="border-b border-gray-400 bg-transparent w-20 text-center dark:text-gray-100" placeholder="التاريخ" oninput="saveStudentInfo()"></span>
+    </div>
+  </header>
+  <main class="max-w-4xl mx-auto space-y-4" id="exam-content"></main>
+  <div class="text-center no-print pb-4 mt-4">
+    <button onclick="gradeExam()" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-base px-8 py-3 rounded-xl font-bold shadow-xl transition transform hover:scale-105 cursor-pointer" id="btn-submit">📝 تسليم وتصحيح الامتحان</button>
+  </div>
+  <div id="results-panel" class="max-w-4xl mx-auto mt-4 bg-white dark:bg-slate-800 p-5 rounded-2xl shadow-2xl border-t-4 border-indigo-500 hidden no-print">
+    <h2 class="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3 text-center" id="res-title">📊 نتائج الامتحان</h2>
+    <div class="grid md:grid-cols-3 gap-3 mb-3">
+      <div class="bg-blue-50 dark:bg-blue-900/30 p-3 rounded-xl text-center"><p class="text-xs dark:text-gray-300" id="rl-name">اسم الطالب</p><p id="res-name" class="font-bold text-lg text-indigo-700 dark:text-indigo-300">-</p></div>
+      <div class="bg-purple-50 dark:bg-purple-900/30 p-3 rounded-xl text-center"><p class="text-xs dark:text-gray-300" id="rl-date">التاريخ</p><p id="res-date" class="font-bold text-lg text-purple-700 dark:text-purple-300">-</p></div>
+      <div class="bg-emerald-50 dark:bg-emerald-900/30 p-3 rounded-xl text-center"><p class="text-xs dark:text-gray-300" id="rl-total">المجموع</p><p id="res-total" class="font-bold text-xl text-emerald-600">0/0</p></div>
+    </div>
+    <div class="text-center mb-3">
+      <span id="success-badge" class="success-badge grade-excellent">-</span>
+      <p id="success-percent" class="text-2xl font-bold text-emerald-600 mt-1">0%</p>
+      <p class="text-xs text-gray-500 dark:text-gray-400" id="rl-rate">نسبة النجاح</p>
+    </div>
+    <div class="flex gap-3 justify-center flex-wrap">
+      <button onclick="window.print()" class="bg-gray-700 text-white px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer" id="btn-printres">🖨️ طباعة النتائج</button>
+      <button onclick="shareResults()" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer" id="btn-share">📤 مشاركة</button>
+    </div>
+  </div>
+  <footer class="max-w-4xl mx-auto mt-6 mb-4 text-center text-gray-500 dark:text-gray-400 text-xs no-print">
+    © Pearson Edexcel International Advanced Level Mathematics — 2021<br>
+    Prepared by <strong>Mr. Mohammed Hesham</strong>
+  </footer>
+</div>
+<div class="floating-nav no-print">
+  <button onclick="navigateQuestion(-1)" class="floating-btn secondary" title="السؤال السابق">⬅️</button>
+  <button onclick="navigateQuestion(1)" class="floating-btn secondary" title="السؤال التالي">➡️</button>
+</div>
+<div class="modal-backdrop" id="resetModal">
+  <div class="modal-content">
+    <h3 class="text-lg font-bold mb-3" id="modal-title">⚠️ تأكيد إعادة التعيين</h3>
+    <p class="text-sm mb-4 dark:text-gray-300" id="modal-message">سيتم حذف جميع إجاباتك. هل أنت متأكد؟</p>
+    <div class="flex gap-3 justify-end">
+      <button onclick="closeModal()" class="btn-action bg-gray-300 dark:bg-slate-700 text-gray-800 dark:text-gray-200">إلغاء</button>
+      <button onclick="resetExam()" class="btn-action bg-red-600 text-white">نعم، احذف</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let currentLang = 'ar';
+let answersVisible = false;
+let timeRemaining = 9 * 60 * 60; 
+let timerInterval = null;
+let timerRunning = true;
+let currentQuestionIndex = 0;
+let allQuestions = [];
+
+const STORAGE_KEY = 'edexcel_ial_math_2021_bundle';
+
+/* ═══════════ SVG FIGURES — Extracted from Pure2_merged.pdf ═══════════ */
+const SVG_FIGURES = {
+  d1_q2: `<div class="svg-figure"><svg viewBox="0 0 300 200" width="300">
+    <circle cx="50" cy="50" r="15" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="45" y="55" font-size="12">A(3)</text>
+    <circle cx="150" cy="30" r="15" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="145" y="35" font-size="12">B(4)</text>
+    <circle cx="250" cy="50" r="15" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="245" y="55" font-size="12">C(2)</text>
+    <circle cx="50" cy="150" r="15" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="45" y="155" font-size="12">D(4)</text>
+    <circle cx="150" cy="170" r="15" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="145" y="175" font-size="12">E(5)</text>
+    <circle cx="250" cy="150" r="15" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="245" y="155" font-size="12">F(2)</text>
+    <circle cx="100" cy="100" r="15" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="95" y="105" font-size="12">G(7)</text>
+    <circle cx="200" cy="100" r="15" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/><text x="195" y="105" font-size="12">H(6)</text>
+    <line x1="65" y1="50" x2="135" y2="35" stroke="#334155" stroke-width="1.5"/>
+    <line x1="165" y1="35" x2="235" y2="45" stroke="#334155" stroke-width="1.5"/>
+    <line x1="60" y1="60" x2="90" y2="90" stroke="#334155" stroke-width="1.5"/>
+    <line x1="110" y1="110" x2="140" y2="160" stroke="#334155" stroke-width="1.5"/>
+    <line x1="160" y1="165" x2="235" y2="155" stroke="#334155" stroke-width="1.5"/>
+    <line x1="60" y1="140" x2="90" y2="110" stroke="#334155" stroke-width="1.5"/>
+    <line x1="110" y1="90" x2="190" y2="95" stroke="#334155" stroke-width="1.5"/>
+    <line x1="210" y1="110" x2="240" y2="140" stroke="#334155" stroke-width="1.5"/>
+  </svg><div class="svg-caption" data-cap-ar="س2: شبكة الأنشطة للمشروع" data-cap-en="Q2: Activity network for the project">س2: شبكة الأنشطة للمشروع</div></div>`,
+
+  f3_q2: `<div class="svg-figure"><svg viewBox="0 0 250 150" width="250">
+    <path d="M 20 120 Q 125 20 230 120" fill="none" stroke="#6366f1" stroke-width="2"/>
+    <line x1="20" y1="120" x2="230" y2="120" stroke="#334155" stroke-width="1.5"/>
+    <text x="10" y="135" font-size="12">O</text><text x="235" y="135" font-size="12">3</text>
+    <text x="120" y="15" font-size="12">y = √(9-x²)</text>
+  </svg><div class="svg-caption" data-cap-ar="س2: المنحنى y = √(9-x²)" data-cap-en="Q2: Curve y = √(9-x²)">س2: المنحنى y = √(9-x²)</div></div>`,
+
+  p4_q2: `<div class="svg-figure"><svg viewBox="0 0 250 150" width="250">
+    <path d="M 80 120 Q 125 20 170 120" fill="#e0e7ff" fill-opacity="0.4" stroke="#6366f1" stroke-width="2"/>
+    <line x1="170" y1="120" x2="170" y2="30" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3"/>
+    <line x1="20" y1="120" x2="230" y2="120" stroke="#334155" stroke-width="1.5"/>
+    <line x1="20" y1="30" x2="20" y2="120" stroke="#334155" stroke-width="1.5"/>
+    <text x="10" y="135" font-size="12">O</text><text x="75" y="135" font-size="12">3/2</text><text x="165" y="135" font-size="12">6</text>
+    <text x="175" y="25" font-size="12">y=9</text>
+    <text x="120" y="15" font-size="12">R</text>
+  </svg><div class="svg-caption" data-cap-ar="س2: المنطقة R المحصورة بالمنحنى والمستقيمين" data-cap-en="Q2: Region R bounded by curve and lines">س2: المنطقة R المحصورة بالمنحنى والمستقيمين</div></div>`,
+
+  p4_q3: `<div class="svg-figure"><svg viewBox="0 0 200 180" width="200">
+    <path d="M 40 160 Q 100 40 160 160" fill="none" stroke="#6366f1" stroke-width="2"/>
+    <line x1="40" y1="160" x2="160" y2="160" stroke="#334155" stroke-width="1.5"/>
+    <line x1="100" y1="160" x2="100" y2="60" stroke="#dc2626" stroke-width="1" stroke-dasharray="3"/>
+    <text x="30" y="175" font-size="12">O</text><text x="105" y="55" font-size="12">h</text>
+    <text x="165" y="175" font-size="12">20 cm</text>
+  </svg><div class="svg-caption" data-cap-ar="س3: وعاء بمقطع دائري" data-cap-en="Q3: Bowl with circular cross-section">س3: وعاء بمقطع دائري</div></div>`,
+
+  p3_q2: `<div class="svg-figure"><svg viewBox="0 0 250 150" width="250">
+    <path d="M 20 120 L 125 30 L 230 120" fill="none" stroke="#6366f1" stroke-width="2"/>
+    <circle cx="125" cy="30" r="3" fill="#dc2626"/>
+    <text x="10" y="135" font-size="12">O</text><text x="130" y="25" font-size="12">P</text>
+    <text x="120" y="135" font-size="12">x</text><text x="5" y="70" font-size="12">y</text>
+    <text x="150" y="80" font-size="11">y = |3x-13|+5</text>
+  </svg><div class="svg-caption" data-cap-ar="س2: الرسم البياني لـ y = |3x-13|+5" data-cap-en="Q2: Graph of y = |3x-13|+5">س2: الرسم البياني لـ y = |3x-13|+5</div></div>`,
+
+  m1_q1: `<div class="svg-figure"><svg viewBox="0 0 300 100" width="300">
+    <line x1="20" y1="50" x2="280" y2="50" stroke="#6366f1" stroke-width="3"/>
+    <polygon points="90,40 90,60 80,50" fill="#6366f1"/><text x="85" y="35" font-size="12">C</text>
+    <polygon points="210,40 210,60 220,50" fill="#6366f1"/><text x="215" y="35" font-size="12">D</text>
+    <text x="10" y="45" font-size="12">A</text><text x="285" y="45" font-size="12">B</text>
+    <text x="40" y="70" font-size="10">2.5 m</text><text x="230" y="70" font-size="10">2 m</text>
+    <line x1="90" y1="50" x2="90" y2="80" stroke="#dc2626" stroke-width="1" stroke-dasharray="3"/>
+    <line x1="210" y1="50" x2="210" y2="80" stroke="#dc2626" stroke-width="1" stroke-dasharray="3"/>
+    <text x="140" y="70" font-size="10">9 m</text>
+  </svg><div class="svg-caption" data-cap-ar="س1: قضيب غير منتظم AB على دعامتين" data-cap-en="Q1: Non-uniform rod AB on two supports">س1: قضيب غير منتظم AB على دعامتين</div></div>`
+};
+
+const T = {
+  time_label:{ar:'⏱️ الوقت المتبقي:',en:'⏱️ Time Remaining:'},
+  st_papers:{ar:'أوراق امتحانية',en:'Exam Papers'},
+  st_questions:{ar:'سؤال',en:'Questions'},
+  st_answered:{ar:'مُجاب',en:'Answered'},
+  st_marks:{ar:'درجة',en:'Marks'},
+  btn_toggle:{ar:'👁️ إظهار/إخفاء الإجابات',en:'👁️ Show/Hide Answers'},
+  btn_print:{ar:'🖨️ طباعة',en:'🖨️ Print'},
+  btn_expand:{ar:'📂 فتح الكل',en:'📂 Expand All'},
+  btn_collapse:{ar:'📁 طي الكل',en:'📁 Collapse All'},
+  btn_submit:{ar:'📝 تسليم وتصحيح الامتحان',en:'📝 Submit & Grade Exam'},
+  btn_export:{ar:'💾 تصدير',en:'💾 Export'},
+  btn_reset:{ar:'🔄 إعادة تعيين',en:'🔄 Reset'},
+  btn_share:{ar:'📤 مشاركة',en:'📤 Share'},
+  h_title:{ar:'🎓 Edexcel International Advanced Level Mathematics',en:'🎓 Edexcel International Advanced Level Mathematics'},
+  h_sub:{ar:'2021 Bundle — D1, F3, F1, P4, P3, M1',en:'2021 Bundle — D1, F3, F1, P4, P3, M1'},
+  h_papers:{ar:'6 أوراق × ساعة ونصف | المجموع: 450 درجة',en:'6 Papers × 1h 30m | Total Marks: 450'},
+  h_warn:{ar:'⚠️ الآلة الحاسبة مسموحة | كتيب الصيغ متوفر',en:'⚠️ Calculators allowed | Formulae booklet provided'},
+  ph_name:{ar:'الاسم',en:'Name'},
+  ph_class:{ar:'الشعبة',en:'Class'},
+  ph_date:{ar:'التاريخ',en:'Date'},
+  res_title:{ar:'📊 نتائج الامتحان',en:'📊 Exam Results'},
+  rl_name:{ar:'اسم الطالب',en:'Student Name'},
+  rl_date:{ar:'التاريخ',en:'Date'},
+  rl_total:{ar:'المجموع',en:'Total'},
+  rl_rate:{ar:'نسبة النجاح',en:'Success Rate'},
+  btn_printres:{ar:'🖨️ طباعة النتائج',en:'🖨️ Print Results'},
+  sidebar_title:{ar:'📑 فهرس الأسئلة',en:'📑 Questions Index'},
+  marks:{ar:'درجة',en:'marks'},
+  answer_ph:{ar:'اكتب الإجابة هنا...',en:'Type answer here...'},
+  q_word:{ar:'السؤال',en:'Question'},
+  questions_word:{ar:'سؤال',en:'Questions'},
+  grade_excellent:{ar:'ممتاز 🌟',en:'Excellent 🌟'},
+  grade_good:{ar:'جيد جداً 👍',en:'Very Good 👍'},
+  grade_pass:{ar:'جيد ✓',en:'Good ✓'},
+  grade_fail:{ar:'يحتاج تحسين 📚',en:'Needs Improvement 📚'},
+  timeup:{ar:'انتهى الوقت!',en:"Time's up!"},
+  student_default:{ar:'طالب',en:'Student'},
+  reset_title:{ar:'⚠️ تأكيد إعادة التعيين',en:'⚠️ Confirm Reset'},
+  reset_message:{ar:'سيتم حذف جميع إجاباتك. هل أنت متأكد؟',en:'All your answers will be deleted. Are you sure?'},
+  reset_success:{ar:'✅ تم إعادة التعيين بنجاح',en:'✅ Reset successful'},
+  save_success:{ar:'💾 تم الحفظ تلقائياً',en:'💾 Saved automatically'},
+  export_success:{ar:'💾 تم التصدير بنجاح',en:'💾 Exported successfully'},
+  copy_success:{ar:'📋 تم النسخ!',en:'📋 Copied!'}
+};
+
+/* ═══════════════════════ EXAM DATA — Pure2_merged.pdf ═══════════════════════ */
+const examData = [
+  /* ═══════ DECISION MATHEMATICS D1 (WDM11/01) ═══════ */
+  {id:'d1',title:{ar:'🧩 Decision Mathematics D1',en:'🧩 Decision Mathematics D1'},tier:'ial',color:'#8b5cf6',code:{ar:'WDM11/01 — ساعة ونصف — 75 درجة',en:'WDM11/01 — 1h 30m — 75 Marks'},questions:[
+    {q:{ar:'الأعداد التالية تمثل أوزان 12 طرداً بالكيلوجرام: 16, 23, 18, 9, 4, 20, 35, 5, 17, 13, 6, 11. سيتم نقلها في حاويات سعة كل منها 45 كجم. (أ) احسب الحد الأدنى لعدد الحاويات المطلوبة. (ب) استخدم خوارزمية First-Fit لتوزيع الطرود. (ج) نفذ Bubble Sort تنازلياً. (د) استخدم First-Fit Decreasing.',en:'The numbers represent weights of 12 parcels in kg: 16, 23, 18, 9, 4, 20, 35, 5, 17, 13, 6, 11. Containers hold max 45 kg. (a) Calculate lower bound for containers. (b) Use First-Fit bin packing. (c) Carry out Bubble Sort descending. (d) Use First-Fit Decreasing.'},m:12,a:'depends',e:{ar:'(أ) ceil(177/45)=4 (ب-د) تعتمد على التطبيق',en:'(a) ceil(177/45)=4 (b-d) Depend on application'}},
+    {q:{ar:'شبكة أنشطة لمشروع (انظر الشكل). كل نشاط يتطلب عاملاً واحداً. (أ) أكمل الأزمنة المبكرة والمتأخرة. (ب) ارسم مخطط الشلال. (ج) حدد أقل عدد من العمال لإكمال المشروع في أقصر وقت.',en:'Activity network for a project (see figure). Each activity requires one worker. (a) Complete early and late event times. (b) Draw cascade chart. (c) Determine minimum workers to complete in shortest time.'},m:10,a:'depends',svg:'d1_q2',e:{ar:'تعتمد على حساب المسار الحرج والأزمنة',en:'Depends on critical path and time calculations'}},
+    {q:{ar:'خوارزمية لإيجاد الجذر الحقيقي الموجب للمعادلة 8x⁴+5x-12=0 (انظر مخطط الانسياب). (أ) أكمل الجدول عندما a=1 لأقرب 6 منازل عشرية. (ب) حدد قيم a التي لا يمكن استخدامها.',en:'Algorithm to find positive real root of 8x⁴+5x-12=0 (see flow chart). (a) Complete table when a=1 to 6 dp. (b) Determine values of a that cannot be used.'},m:6,a:'depends',e:{ar:'(أ) يعتمد على التكرار (ب) القيم التي تجعل المقام صفراً أو تؤدي لدورة',en:'(a) Depends on iteration (b) Values causing zero denominator or cycle'}},
+    {q:{ar:'شبكة طرق (الوزن الكلي 291 كم). Derek يبدأ وينتهي عند A. (أ) أكمل جدول المسافات الدنيا. (ب) استخدم Nearest Neighbour لإيجاد حد علوي. (ج) فسّر المسار. (د) احذف A لإيجاد حد سفلي. Clive يبدأ عند A وينتهي عند G. (هـ) أوجد طول مسار Clive والحواف المكررة.',en:'Road network (total weight 291 km). Derek starts and finishes at A. (a) Complete least distances table. (b) Use Nearest Neighbour for upper bound. (c) Interpret route. (d) Delete A for lower bound. Clive starts at A, finishes at G. (e) Find Clive\'s route length and repeated edges.'},m:13,a:'depends',e:{ar:'تعتمد على تطبيق الخوارزميات وحسابات Chinese Postman',en:'Depends on algorithm application and Chinese Postman calculations'}},
+    {q:{ar:'شبكة طرق (انظر الشكل). Tamasi عند A يحتاج جمع caravan من J أو K. (أ) لماذا نبدأ بـ A؟ (ب) استخدم Dijkstra لإيجاد أقصر مسار من A إلى J ومن A إلى K. أخو Tamasi عند F يزور A ثم أمه عند H. (ج) أوجد أقصر مسار من F إلى H عبر A.',en:'Road network (see figure). Tamasi at A needs caravan from J or K. (a) Why start at A? (b) Use Dijkstra for shortest routes A to J and A to K. Brother at F visits A then mother at H. (c) Find shortest route F to H via A.'},m:10,a:'depends',e:{ar:'(أ) A هو نقطة البداية (ب-ج) تعتمد على تطبيق Dijkstra',en:'(a) A is starting point (b-c) Depend on Dijkstra application'}},
+    {q:{ar:'جدول أسبقية لأنشطة مشروع. كل نشاط يستغرق ساعتين. (أ) ارسم شبكة الأنشطة بأقل عدد من الدمى. (ب) أي نشاط مضمون أن يكون حرجاً؟ (ج) أوجد زمن الإنشاء الأدنى والمسار الحرج.',en:'Precedence table for project activities. Each activity takes 2 hours. (a) Draw activity network with minimum dummies. (b) Which activity is guaranteed critical? (c) Find minimum completion time and critical path.'},m:9,a:'depends',e:{ar:'(أ) رسم الشبكة (ب) النشاط الأطول في المسار (ج) مجموع أزمنة المسار الحرج',en:'(a) Network drawing (b) Longest activity on path (c) Sum of critical path durations'}},
+    {q:{ar:'رسم بياني موزون (12 قوس، 8 رؤوس). لا قوسين لهما نفس الوزن. x,y أعداد صحيحة موجبة. CD ليس في MST. Prim يبدأ بـ AB. (أ) اشرح لماذا y<x+7. (ب) أثبت y>2x وأوجد قيد إضافي. (ج) مثل القيود بيانياً. (د) أوجد أزواج (x,y) الممكنة. وزن MST=73. (هـ) أوجد x و y.',en:'Weighted graph (12 arcs, 8 vertices). No two arcs same weight. x,y positive integers. CD not in MST. Prim starts with AB. (a) Explain y<x+7. (b) Show y>2x and find another constraint. (c) Represent constraints graphically. (d) Find possible (x,y) pairs. MST weight=73. (e) Find x and y.'},m:15,a:'depends',e:{ar:'تعتمد على تحليل شروط Prim وحل نظام المتباينات',en:'Depends on analyzing Prim conditions and solving inequality system'}}
+  ]},
+
+  /* ═══════ FURTHER PURE MATHEMATICS F3 (WFM03/01) ═══════ */
+  {id:'f3',title:{ar:'∂ Further Pure Mathematics F3',en:'∂ Further Pure Mathematics F3'},tier:'ial',color:'#ec4899',code:{ar:'WFM03/01 — ساعة ونصف — 75 درجة',en:'WFM03/01 — 1h 30m — 75 Marks'},questions:[
+    {q:{ar:'(أ) باستخدام تعريف الدوال الزائدية بدلالة الأسس، أثبت أن 1-tanh²x ≡ sech²x. (ب) حل المعادلة 2sech²x+3tanhx=3 وأعطي الإجابة لوغاريتم دقيق.',en:'(a) Using definitions of hyperbolic functions in exponentials, show 1-tanh²x ≡ sech²x. (b) Solve 2sech²x+3tanhx=3 giving exact logarithm.'},m:6,a:'depends',e:{ar:'(أ) برهان بالتعريف (ب) تعويض u=tanhx وحل تربيعية',en:'(a) Proof by definition (b) Substitute u=tanhx and solve quadratic'}},
+    {q:{ar:'منحنى معادلته y=√(9-x²)، 0≤x≤3. (أ) باستخدام التفاضل، أثبت أن طول القوس هو 3π/2. (ب) أوجد المساحة السطحية الدقيقة للدوران حول محور x.',en:'Curve y=√(9-x²), 0≤x≤3. (a) Using calculus, show arc length is 3π/2. (b) Find exact surface area of revolution about x-axis.'},m:7,a:'depends',svg:'f3_q2',e:{ar:'(أ) تكامل √(1+(dy/dx)²) (ب) تكامل 2πy√(1+(dy/dx)²)',en:'(a) Integral of √(1+(dy/dx)²) (b) Integral of 2πy√(1+(dy/dx)²)'}},
+    {q:{ar:'المصفوفة M = [[3,1],[1,p]] / (p²-1). (أ) أوجد قيم p التي ليس لـ M معكوس. (ب) أوجد M⁻¹ بدلالة p.',en:'Matrix M = [[3,1],[1,p]] / (p²-1). (a) Find values of p for which M has no inverse. (b) Find M⁻¹ in terms of p.'},m:9,a:'depends',e:{ar:'(أ) det(M)=0 ⇒ p=±1 (ب) معكوس المصفوفة 2×2',en:'(a) det(M)=0 ⇒ p=±1 (b) Inverse of 2×2 matrix'}},
+    {q:{ar:'(i) f(x)=x arccos x، -1≤x≤1. أوجد القيمة الدقيقة لـ f\'(0.5). (ii) g(x)=arctan(e²ˣ). أثبت أن g\'\'(x)=k sech(2x)tanh(2x) وأوجد k.',en:'(i) f(x)=x arccos x, -1≤x≤1. Find exact value of f\'(0.5). (ii) g(x)=arctan(e²ˣ). Show g\'\'(x)=k sech(2x)tanh(2x) and find k.'},m:8,a:'depends',e:{ar:'(i) قاعدة الضرب والتفاضل (ii) تفاضل متتابع وتبسيط',en:'(i) Product rule and differentiation (ii) Successive differentiation and simplification'}},
+    {q:{ar:'Iₙ = ∫secⁿx dx، n≥0. (أ) أثبت أن (n-1)Iₙ = tanx secⁿ⁻²x + (n-2)Iₙ₋₂ لـ n≥2. (ب) أوجد القيمة الدقيقة لـ ∫₀^{π/4} sec⁶x dx.',en:'Iₙ = ∫secⁿx dx, n≥0. (a) Prove (n-1)Iₙ = tanx secⁿ⁻²x + (n-2)Iₙ₋₂ for n≥2. (b) Find exact value of ∫₀^{π/4} sec⁶x dx.'},m:10,a:'depends',e:{ar:'(أ) تكامل بالتجزئة (ب) استخدام صيغة الاختزال',en:'(a) Integration by parts (b) Use reduction formula'}},
+    {q:{ar:'l₁: r=i+j+k+λ(i+3k)، l₂: r=2i+sj+μ(i-2j+k). l₁ و l₂ في مستوى مشترك Π₁. (أ) أثبت معادلة Π₁ هي 3x+y-z=3. (ب) أوجد s. Π₂: r.(i+j-2k)=3. (ج) أوجد معادلة خط تقاطع Π₁ و Π₂. (د) أوجد الزاوية الحادة بين المستويين.',en:'l₁: r=i+j+k+λ(i+3k), l₂: r=2i+sj+μ(i-2j+k). l₁ and l₂ lie in common plane Π₁. (a) Show equation of Π₁ is 3x+y-z=3. (b) Find s. Π₂: r.(i+j-2k)=3. (c) Find line of intersection of Π₁ and Π₂. (d) Find acute angle between planes.'},m:13,a:'depends',e:{ar:'(أ) الضرب الاتجاهي للمتجهات الموجهة (ب) التعويض في المعادلة (ج) حل نظام المعادلات (د) cosθ=|n₁.n₂|/(|n₁||n₂|)',en:'(a) Cross product of direction vectors (b) Substitute in equation (c) Solve system of equations (d) cosθ=|n₁.n₂|/(|n₁||n₂|)'}},
+    {q:{ar:'(i) أوجد القيمة الدقيقة لـ ∫₁² (x²-1)/(x⁴+5x²+4) dx. (ii) أوجد القيمة الدقيقة لـ ∫₂³ (x²-3)/(x³-2x²+x) dx.',en:'(i) Find exact value of ∫₁² (x²-1)/(x⁴+5x²+4) dx. (ii) Find exact value of ∫₂³ (x²-3)/(x³-2x²+x) dx.'},m:8,a:'depends',e:{ar:'(i) كسور جزئية (ii) كسور جزئية وتكامل',en:'(i) Partial fractions (ii) Partial fractions and integration'}},
+    {q:{ar:'القطع الزائد H: 4x²-y²=4. (أ) اكتب معادلات المقاربين. (ب) أوجد إحداثيات البؤرتين. النقطة P(secθ, 2tanθ) على H. (ج) أثبت أن المماس عند P هو y tanθ = 2x secθ - 2. V(-1,0) و W(1,0) على H. Q(secθ,-2tanθ) أيضاً على H. VP و WQ يتقاطعان عند S. (د) أثبت أن S يقع على قطع ناقص معادلته x²/a²+y²/b²=1 وأوجد a,b.',en:'Hyperbola H: 4x²-y²=4. (a) Write asymptote equations. (b) Find foci coordinates. Point P(secθ,2tanθ) on H. (c) Show tangent at P is y tanθ=2x secθ-2. V(-1,0) and W(1,0) on H. Q(secθ,-2tanθ) also on H. VP and WQ intersect at S. (d) Show S lies on ellipse x²/a²+y²/b²=1 and find a,b.'},m:14,a:'depends',e:{ar:'(أ) y=±2x (ب) (±√5,0) (ج) تفاضل ضمني (د) إيجاد إحداثيات S وحذف θ',en:'(a) y=±2x (b) (±√5,0) (c) Implicit differentiation (d) Find S coordinates and eliminate θ'}}
+  ]},
+
+  /* ═══════ FURTHER PURE MATHEMATICS F1 (WFM01/01) ═══════ */
+  {id:'f1',title:{ar:'∑ Further Pure Mathematics F1',en:'∑ Further Pure Mathematics F1'},tier:'ial',color:'#f59e0b',code:{ar:'WFM01/01 — ساعة ونصف — 75 درجة',en:'WFM01/01 — 1h 30m — 75 Marks'},questions:[
+    {q:{ar:'(i) f(x)=x³+4x-6. (أ) أثبت وجود جذر α في [1,1.5]. (ب) استخدم Newton-Raphson مرتين بدءاً من 1.5 لأقرب 3 منازل عشرية. (ii) g(x)=4x²+x-tanx. جذر β في [1.4,1.5]. استخدم الاستيفاء الخطي لأقرب 3 منازل عشرية.',en:'(i) f(x)=x³+4x-6. (a) Show root α exists in [1,1.5]. (b) Use Newton-Raphson twice starting from 1.5 to 3 dp. (ii) g(x)=4x²+x-tanx. Root β in [1.4,1.5]. Use linear interpolation to 3 dp.'},m:10,a:'depends',e:{ar:'(أ) تغيير الإشارة (ب) xₙ₊₁=xₙ-f(xₙ)/f\'(xₙ) (ii) صيغة الاستيفاء',en:'(a) Sign change (b) xₙ₊₁=xₙ-f(xₙ)/f\'(xₙ) (ii) Interpolation formula'}},
+    {q:{ar:'z₁=2-i، z₂=p-i، z₃=p+i حيث p حقيقي. (أ) أوجد z₂z₃/z₁ بالصيغة a+bi بدلالة p. بفرض z₂z₃/z₁=2+5i، (ب) أوجد القيم الممكنة لـ p.',en:'z₁=2-i, z₂=p-i, z₃=p+i where p is real. (a) Find z₂z₃/z₁ in form a+bi in terms of p. Given z₂z₃/z₁=2+5i, (b) find possible values of p.'},m:7,a:'depends',e:{ar:'(أ) ضرب وقسمة الأعداد المركبة (ب) مساواة الأجزاء الحقيقية والتخيلية',en:'(a) Complex multiplication and division (b) Equate real and imaginary parts'}},
+    {q:{ar:'مثلث T رؤوسه A(2,1), B(2,3), C(0,1). T\' صورة T تحت التحويل P=[[0,-1],[1,0]]. (أ) أوجد رؤوس T\'. (ب) صف التحويل P. Q انعكاس في محور x، R دوران 90° عكس العقارب. (ج) اكتب Q و R. (د) أوجد RQ. (هـ) صف التحويل المفرد RQ.',en:'Triangle T vertices A(2,1), B(2,3), C(0,1). T\' is image of T under P=[[0,-1],[1,0]]. (a) Find vertices of T\'. (b) Describe transformation P. Q is reflection in x-axis, R is rotation 90° anticlockwise. (c) Write Q and R. (d) Find RQ. (e) Describe single transformation RQ.'},m:10,a:'depends',e:{ar:'(أ) ضرب المصفوفة في الرؤوس (ب) دوران 90° عكس العقارب (ج-هـ) ضرب المصفوفات ووصف التحويل',en:'(a) Matrix multiplication with vertices (b) Rotation 90° anticlockwise (c-e) Matrix multiplication and transformation description'}},
+    {q:{ar:'قطع زائد مستطيل H: xy=25. نقطة عامة P(5t,5/t). (أ) أثبت أن المماس عند P هو t²y+x=10t. نقطتان مختلفتان Q,R على H. مماسا Q,R يتقاطعان عند (15,-5). (ب) أوجد إحداثيات Q و R.',en:'Rectangular hyperbola H: xy=25. General point P(5t,5/t). (a) Show tangent at P is t²y+x=10t. Distinct points Q,R on H. Tangents at Q,R meet at (15,-5). (b) Find coordinates of Q and R.'},m:8,a:'depends',e:{ar:'(أ) تفاضل وإيجاد معادلة المماس (ب) حل نظام المعادلات',en:'(a) Differentiation and tangent equation (b) Solve system of equations'}},
+    {q:{ar:'f(x)=(x²+d)(x²-d)+10 حيث d ثابت موجب. (أ) أوجد الجذور الأربعة بدلالة d. بفرض d=4، (ب) عبر عن الجذور بالصيغة a+ib. (ج) ارسم الجذور على مخطط أرجاند.',en:'f(x)=(x²+d)(x²-d)+10 where d is positive constant. (a) Find four roots in terms of d. Given d=4, (b) express roots in form a+ib. (c) Show roots on Argand diagram.'},m:7,a:'depends',e:{ar:'(أ) حل معادلة تربيعية في x² (ب) تعويض d=4 (ج) رسم النقاط',en:'(a) Solve quadratic in x² (b) Substitute d=4 (c) Plot points'}},
+    {q:{ar:'قطع مكافئ C: y²=8x. نقطتان P(2p²,4p) و Q(2q²,4q). (أ) أثبت أن العمودي عند P هو y+px=2p³+4p. (ب) اكتب عمودي Q. العموديان يتقاطعان عند N. (ج) أثبت إحداثيات N. ON ⟂ PQ. (د) أوجد (p+q)²-3pq.',en:'Parabola C: y²=8x. Points P(2p²,4p) and Q(2q²,4q). (a) Show normal at P is y+px=2p³+4p. (b) Write normal at Q. Normals meet at N. (c) Show coordinates of N. ON ⟂ PQ. (d) Find (p+q)²-3pq.'},m:16,a:'depends',e:{ar:'(أ) تفاضل وإيجاد العمودي (ب-ج) حل نظام وتقاطع (د) استخدام شرط التعامد',en:'(a) Differentiation and normal (b-c) System solving and intersection (d) Use perpendicularity condition'}},
+    {q:{ar:'(أ) أثبت بالاستقراء أن Σr²=n(n+1)(2n+1)/6. (ب) أثبت أن Σ(r²+2r)=n(n+1)(an²+bn+c)/6 وأوجد a,b,c. (ج) أوجد Σ_{r=10}^{25}(r²+2r).',en:'(a) Prove by induction Σr²=n(n+1)(2n+1)/6. (b) Show Σ(r²+2r)=n(n+1)(an²+bn+c)/6 and find a,b,c. (c) Find Σ_{r=10}^{25}(r²+2r).'},m:11,a:'depends',e:{ar:'(أ) إثبات بالاستقراء الرياضي (ب) استخدام نتائج المجاميع (ج) الفرق بين مجموعين',en:'(a) Proof by mathematical induction (b) Use summation results (c) Difference of two sums'}},
+    {q:{ar:'أثبت بالاستقراء أن 4ⁿ⁺²+5²ⁿ⁺¹ يقبل القسمة على 21 لجميع الأعداد الصحيحة الموجبة n.',en:'Prove by induction that 4ⁿ⁺²+5²ⁿ⁺¹ is divisible by 21 for all positive integers n.'},m:6,a:'proof',e:{ar:'إثبات بالاستقراء: الأساس والفرض والخطوة',en:'Proof by induction: Base case, hypothesis, step'}}
+  ]},
+
+  /* ═══════ PURE MATHEMATICS P4 (WMA14/01) ═══════ */
+  {id:'p4',title:{ar:'∫ Pure Mathematics P4',en:'∫ Pure Mathematics P4'},tier:'ial',color:'#10b981',code:{ar:'WMA14/01 — ساعة ونصف — 75 درجة',en:'WMA14/01 — 1h 30m — 75 Marks'},questions:[
+    {q:{ar:'(1+kx)^{-1/2} = 1 + (1/8)x + Ax² + Bx³. (أ)(i) أوجد k. (ii) أوجد A و B. (ب) استخدم المفكوك لتقريب √(1/15) لأقرب 6 منازل عشرية.',en:'(1+kx)^{-1/2} = 1 + (1/8)x + Ax² + Bx³. (a)(i) Find k. (ii) Find A and B. (b) Use expansion to approximate √(1/15) to 6 dp.'},m:7,a:'depends',e:{ar:'(أ) مفكوك ذات الحدين (ب) تعويض قيمة x المناسبة',en:'(a) Binomial expansion (b) Substitute appropriate x value'}},
+    {q:{ar:'منحنى y=9/(2x-3)^{1/2}، x>3/2. منطقة R محصورة بالمنحنى و y=9 و x=6. (أ) أوجد الحجم الدقيق للدوران حول محور x.',en:'Curve y=9/(2x-3)^{1/2}, x>3/2. Region R bounded by curve, y=9, x=6. (a) Find exact volume of revolution about x-axis.'},m:7,a:'depends',svg:'p4_q2',e:{ar:'تكامل π∫y² dx مع الحدود المناسبة',en:'Integral π∫y² dx with appropriate limits'}},
+    {q:{ar:'وعاء بمقطع دائري ارتفاعه 20 سم. V=(1/3)h²(h+4). معدل التدفق 160 سم³/ث. (أ) أوجد زمن الملء. (ب) أوجد معدل تغير العمق عندما h=5.',en:'Bowl with circular cross-section height 20 cm. V=(1/3)h²(h+4). Flow rate 160 cm³/s. (a) Find time to fill. (b) Find rate of change of depth when h=5.'},m:7,a:'depends',svg:'p4_q3',e:{ar:'(أ) V(20)/160 (ب) dh/dt = (dV/dt)/(dV/dh)',en:'(a) V(20)/160 (b) dh/dt = (dV/dt)/(dV/dh)'}},
+    {q:{ar:'استخدم التكامل الجبري والتعويض u=√x لإيجاد القيمة الدقيقة لـ ∫₁⁴ (x²+1)/(x√x+4) dx بالصيغة 4ln(a/b).',en:'Use algebraic integration and substitution u=√x to find exact value of ∫₁⁴ (x²+1)/(x√x+4) dx in form 4ln(a/b).'},m:8,a:'depends',e:{ar:'تعويض u=√x وكسور جزئية',en:'Substitute u=√x and partial fractions'}},
+    {q:{ar:'منحنى y²=y e^{-2x}-3x. (أ) أثبت أن dy/dx=(2y e^{-2x}-3)/(2y-e^{-2x}). المنحنى يقطع محور y عند الأصل والنقطة P. مماسا الأصل و P يتقاطعان عند R. (ب) أوجد إحداثيات R.',en:'Curve y²=y e^{-2x}-3x. (a) Show dy/dx=(2y e^{-2x}-3)/(2y-e^{-2x}). Curve crosses y-axis at origin and point P. Tangents at origin and P meet at R. (b) Find coordinates of R.'},m:9,a:'depends',e:{ar:'(أ) تفاضل ضمني (ب) إيجاد معادلات المماسات وحلها',en:'(a) Implicit differentiation (b) Find tangent equations and solve'}},
+    {q:{ar:'منحنى بارامتري x=2cos2t، y=4sint، 0≤t≤π/2. منطقة R محصورة بالمنحنى والمحورين. (أ)(i) أثبت مساحة R=∫₀^{π/2} 4sin²t dt. (ii) أوجد المساحة الدقيقة. (ب) أثبت y=ax+b وأوجد a,b. (ج) أوجد مدى f(x).',en:'Parametric curve x=2cos2t, y=4sint, 0≤t≤π/2. Region R bounded by curve and axes. (a)(i) Show area R=∫₀^{π/2} 4sin²t dt. (ii) Find exact area. (b) Show y=ax+b and find a,b. (c) Find range of f(x).'},m:10,a:'depends',e:{ar:'(أ) تكامل بارامتري (ب) حذف t (ج) تحليل المدى',en:'(a) Parametric integration (b) Eliminate t (c) Analyze range'}},
+    {q:{ar:'خط l: r=(-i+10j-9k)+λ(4i+4j+2k). OA متجه وحدة موازٍ لـ l. (أ) أوجد OA. X أقرب نقطة على l للأصل. (ب) أوجد إحداثيات X. (ج) أوجد مساحة المثلث OXA الدقيقة.',en:'Line l: r=(-i+10j-9k)+λ(4i+4j+2k). OA is unit vector parallel to l. (a) Find OA. X is closest point on l to origin. (b) Find coordinates of X. (c) Find exact area of triangle OXA.'},m:10,a:'depends',e:{ar:'(أ) تطبيع المتجه الموجه (ب) الإسقاط العمودي (ج) نصف حاصل الضرب الاتجاهي',en:'(a) Normalize direction vector (b) Perpendicular projection (c) Half of cross product magnitude'}},
+    {q:{ar:'(أ) حل dy/dx=6xy/(x²+3)، y=1 عند x=0 بالصيغة y²=g(x). (ب) أوجد معادلة المقارب الأفقي.',en:'(a) Solve dy/dx=6xy/(x²+3), y=1 at x=0 in form y²=g(x). (b) Find horizontal asymptote equation.'},m:9,a:'depends',e:{ar:'(أ) فصل المتغيرات والتكامل (ب) نهاية g(x) عندما x→∞',en:'(a) Separation of variables and integration (b) Limit of g(x) as x→∞'}},
+    {q:{ar:'(i) نقاط A,B,C مت collinear و AB:AC=1:3. أثبت c=3b-2a. (ii) أثبت بالتناقض أنه إذا كان n² مضاعفاً لـ 3 فإن n مضاعف لـ 3.',en:'(i) Points A,B,C collinear and AB:AC=1:3. Show c=3b-2a. (ii) Prove by contradiction that if n² is multiple of 3 then n is multiple of 3.'},m:8,a:'proof',e:{ar:'(i) متجهات collinear (ii) برهان بالتناقض',en:'(i) Collinear vectors (ii) Proof by contradiction'}}
+  ]},
+
+  /* ═══════ PURE MATHEMATICS P3 (WMA13/01) ═══════ */
+  {id:'p3',title:{ar:'∫ Pure Mathematics P3',en:'∫ Pure Mathematics P3'},tier:'ial',color:'#0ea5e9',code:{ar:'WMA13/01 — ساعة ونصف — 75 درجة',en:'WMA13/01 — 1h 30m — 75 Marks'},questions:[
+    {q:{ar:'f(x)=(5x+7)/(x²+5x+4)، x>0. (أ) أثبت f(x)=5/(x+3). (ب) أوجد f⁻¹. (ج)(i) أوجد f\'(x) بأبسط صورة. (ii) هل f تزايدية أم تناقصية؟',en:'f(x)=(5x+7)/(x²+5x+4), x>0. (a) Show f(x)=5/(x+3). (b) Find f⁻¹. (c)(i) Find f\'(x) in simplest form. (ii) Is f increasing or decreasing?'},m:9,a:'depends',e:{ar:'(أ) تحليل المقام وتبسيط (ب) عكس الدالة (ج) إشارة المشتقة',en:'(a) Factorize denominator and simplify (b) Inverse function (c) Sign of derivative'}},
+    {q:{ar:'f(x)=|3x-13|+5. (أ) إحداثيات الرأس P. (ب)(i) مدى f. (ii) ff(4). (ج) حل 16-2x>|3x-13|+5. تحويل y=af(x+b) رأسه (4,20). (د) أوجد a و b.',en:'f(x)=|3x-13|+5. (a) Coordinates of vertex P. (b)(i) Range of f. (ii) ff(4). (c) Solve 16-2x>|3x-13|+5. Transformation y=af(x+b) has vertex (4,20). (d) Find a and b.'},m:10,a:'depends',svg:'p3_q2',e:{ar:'(أ) جعل ما داخل القيمة المطلقة صفراً (ب) تحليل المدى والتعويض (ج) حل متباينة (د) مقارنة الرؤوس',en:'(a) Set modulus argument to zero (b) Analyze range and substitute (c) Solve inequality (d) Compare vertices'}},
+    {q:{ar:'كتلة الذهب G=40-30e^{1-0.05t}، t≥k. (أ)(i) أوجد k. (ii) السنة والشهر الذي بدأ فيه الاستخراج. (ب) الكتلة المستخرجة حتى 1 يناير 1870. (ج) الحد الأقصى للكتلة.',en:'Gold mass G=40-30e^{1-0.05t}, t≥k. (a)(i) Find k. (ii) Year and month extraction started. (b) Mass extracted up to 1 Jan 1870. (c) Maximum mass limit.'},m:6,a:'depends',e:{ar:'(أ) G=0 ⇒ k=20 ⇒ 1820 (ب) G(70) (ج) 40 طن',en:'(a) G=0 ⇒ k=20 ⇒ 1820 (b) G(70) (c) 40 tonnes'}},
+    {q:{ar:'(أ) أثبت 2sin(θ-30°)=5cosθ ⇒ tanθ=2/√3. (ب) حل 2sin(x-10°)=5cos(x+20°) لـ 0≤x≤360° لأقرب منزلة عشرية.',en:'(a) Show 2sin(θ-30°)=5cosθ ⇒ tanθ=2/√3. (b) Solve 2sin(x-10°)=5cos(x+20°) for 0≤x≤360° to 1 dp.'},m:7,a:'depends',e:{ar:'(أ) قوانين الجمع والطرح (ب) تحويل المعادلة وحلها',en:'(a) Addition/subtraction formulae (b) Transform and solve equation'}},
+    {q:{ar:'(i) أوجد القيمة الدقيقة لـ ∫₂⁴ (x²+3)/(x³-2x²) dx. (ii) أوجد أبسط صورة لـ ∫ (x²+7)/(x³-2x²+x) dx.',en:'(i) Find exact value of ∫₂⁴ (x²+3)/(x³-2x²) dx. (ii) Find simplest form of ∫ (x²+7)/(x³-2x²+x) dx.'},m:6,a:'depends',e:{ar:'(i) كسور جزئية (ii) كسور جزئية وتكامل',en:'(i) Partial fractions (ii) Partial fractions and integration'}},
+    {q:{ar:'(i) C₁: y=3ln(x²-5)-4x²+15، x>√5. أثبت نقطة stationary عند x=p/√2 وأوجد p. (ii) C₂: y=4x-12sin²x. (أ) أثبت dy/dx=A+Bsin2x وأوجد A,B. (ب) أقصى ميل.',en:'(i) C₁: y=3ln(x²-5)-4x²+15, x>√5. Show stationary point at x=p/√2 and find p. (ii) C₂: y=4x-12sin²x. (a) Show dy/dx=A+Bsin2x and find A,B. (b) Maximum gradient.'},m:8,a:'depends',e:{ar:'(i) dy/dx=0 وحل المعادلة (ii) تفاضل وتحليل',en:'(i) dy/dx=0 and solve (ii) Differentiate and analyze'}},
+    {q:{ar:'log₁₀M=1.93log₁₀r+0.684. r=45 سم. (أ) أوجد M لأقرب رقمين معنويين. (ب) أثبت M=pr^q وأوجد p,q. (ج) فسّر p.',en:'log₁₀M=1.93log₁₀r+0.684. r=45 cm. (a) Find M to 2 sf. (b) Show M=pr^q and find p,q. (c) Interpret p.'},m:6,a:'depends',e:{ar:'(أ) تعويض r=45 (ب) خصائص اللوغاريتمات (ج) M عندما r=1',en:'(a) Substitute r=45 (b) Logarithm properties (c) M when r=1'}},
+    {q:{ar:'f(x)=arcsin(x/2)، -2≤x≤2. (أ) ارسم C. (ب) أثبت dy/dx=A/√(4-x²) وأوجد A. P إحداثي y له π/4. (ج) أوجد معادلة المماس عند P بالصيغة y=mx+c.',en:'f(x)=arcsin(x/2), -2≤x≤2. (a) Sketch C. (b) Show dy/dx=A/√(4-x²) and find A. P has y-coordinate π/4. (c) Find tangent equation at P in form y=mx+c.'},m:7,a:'depends',e:{ar:'(أ) رسم arcsin (ب) تفاضل (ج) إيجاد الميل والنقطة',en:'(a) Sketch arcsin (b) Differentiate (c) Find gradient and point'}},
+    {q:{ar:'f(x)=x(x²-4)e^{-x/2}. (أ) أوجد f\'(x). العمودي عند O يقطع المنحنى عند P في الربع الثالث. (ب) أثبت إحداثي x لـ P يحقق x=-½+√(16+e^{x/2})/2. (ج) استخدم التكرار لإيجاد x₂ وإحداثي x لـ P لأقرب 4 منازل عشرية.',en:'f(x)=x(x²-4)e^{-x/2}. (a) Find f\'(x). Normal at O meets curve at P in 3rd quadrant. (b) Show x-coordinate of P satisfies x=-½+√(16+e^{x/2})/2. (c) Use iteration to find x₂ and x-coordinate of P to 4 dp.'},m:9,a:'depends',e:{ar:'(أ) قاعدة الضرب والسلسلة (ب) إعادة ترتيب (ج) تطبيق صيغة التكرار',en:'(a) Product and chain rule (b) Rearrange (c) Apply iteration formula'}},
+    {q:{ar:'y=(1+2cos2x)². (أ) أثبت (1+2cos2x)²≡p+qcos2x+rcos4x وأوجد p,q,r. المنحنى يمس محور x الموجب عند x=a. (ب) أوجد المساحة الكلية الدقيقة للمناطق المظللة.',en:'y=(1+2cos2x)². (a) Show (1+2cos2x)²≡p+qcos2x+rcos4x and find p,q,r. Curve touches positive x-axis at x=a. (b) Find exact total shaded area.'},m:7,a:'depends',e:{ar:'(أ) متطابقات ضعف الزاوية (ب) تكامل جبري',en:'(a) Double angle identities (b) Algebraic integration'}}
+  ]},
+
+  /* ═══════ MECHANICS M1 (WME01/01) ═══════ */
+  {id:'m1',title:{ar:'⚖️ Mechanics M1',en:'⚖️ Mechanics M1'},tier:'ial',color:'#ef4444',code:{ar:'WME01/01 — ساعة ونصف — 75 درجة',en:'WME01/01 — 1h 30m — 75 Marks'},questions:[
+    {q:{ar:'قضيب غير منتظم AB طوله 9 م وكتلته M كجم. يرتكز أفقياً على دعامتين C (AC=2.5 م) و D (DB=2 م). القوة عند D ضعف القوة عند C. مركز الكتلة يبعد d متر عن A. أوجد d.',en:'Non-uniform rod AB length 9 m mass M kg. Rests horizontally on supports C (AC=2.5 m) and D (DB=2 m). Force at D is twice force at C. Centre of mass is d metres from A. Find d.'},m:6,a:'depends',svg:'m1_q1',e:{ar:'أخذ عزوم حول نقطة واستخدام شرط الاتزان',en:'Take moments about a point and use equilibrium condition'}},
+    {q:{ar:'جسيم P كتلته 2m يتحرك بسرعة 3u يصطدم بجسيم Q كتلته 4m ساكن. سرعة Q بعد الاصطدام 2u. (أ) سرعة P بعد الاصطدام. (ب) اتجاه حركة P. Q يتوقف بعد مسافة 6u²/g. (ج) أوجد معامل الاحتكاك μ.',en:'Particle P mass 2m moving at 3u collides with stationary Q mass 4m. Speed of Q after collision is 2u. (a) Speed of P after collision. (b) Direction of P. Q stops after distance 6u²/g. (c) Find coefficient of friction μ.'},m:10,a:'depends',e:{ar:'(أ) حفظ الزخم (ب) تحليل الإشارة (ج) عمل-طاقة أو قوانين الحركة',en:'(a) Conservation of momentum (b) Sign analysis (c) Work-energy or equations of motion'}},
+    {q:{ar:'سيارة تتحرك بسرعة 25 م/ث. علامة طريق على بعد 48 م. نموذج 1: تباطؤ 6 م/ث². (أ) السرعة عند العلامة. نموذج 2: تباطؤ حتى 13 م/ث ثم سرعة ثابتة. (ب) الزمن t. نموذج 3: سرعة ثابتة 0.2 ث ثم تباطؤ. (ج) الزمن t.',en:'Car moving at 25 m/s. Road sign 48 m ahead. Model 1: deceleration 6 m/s². (a) Speed at sign. Model 2: decelerate to 13 m/s then constant. (b) Time t. Model 3: constant speed 0.2 s then decelerate. (c) Time t.'},m:10,a:'depends',e:{ar:'تطبيق معادلات الحركة المنتظمة والمتغيرة',en:'Apply equations of uniform and variable motion'}},
+    {q:{ar:'متجه الموضع r=(t-3)i+(1-2t)j. (أ) الزاوية بين r و j عندما t=2 لأقرب درجة. (ب) قيم t التي تكون فيها المسافة من O تساوي 2.5 م.',en:'Position vector r=(t-3)i+(1-2t)j. (a) Angle between r and j when t=2 to nearest degree. (b) Values of t where distance from O is 2.5 m.'},m:8,a:'depends',e:{ar:'(أ) الضرب القياسي (ب) حل معادلة تربيعية',en:'(a) Dot product (b) Solve quadratic equation'}},
+    {q:{ar:'خرزة كتلتها 0.2 كجم على سلك رأسي خشن. قضيب PQ يميل بزاوية α حيث tanα=4/3. الدفع T. (أ) الاحتكاك عندما T=2.5. أقصى T=6.125. (ب) أوجد μ.',en:'Bead mass 0.2 kg on rough vertical wire. Rod PQ inclined at α where tanα=4/3. Thrust T. (a) Friction when T=2.5. Max T=6.125. (b) Find μ.'},m:10,a:'depends',e:{ar:'(أ) تحليل القوى رأسياً وأفقياً (ب) F=μR عند الحد الأقصى',en:'(a) Resolve forces vertically and horizontally (b) F=μR at limiting equilibrium'}},
+    {q:{ar:'كرة تُقذف رأسياً من نقطة A فوق الأرض. تضرب الأرض بعد 7 ث. منحنى v-t معطى. (أ) سرعة القذف. (ب) ارتفاع A فوق الأرض.',en:'Ball thrown vertically from point A above ground. Hits ground after 7 s. v-t graph given. (a) Speed of projection. (b) Height of A above ground.'},m:5,a:'depends',e:{ar:'(أ) من المعادلات أو الرسم (ب) المساحة تحت المنحنى',en:'(a) From equations or graph (b) Area under curve'}},
+    {q:{ar:'جسيم A كتلته 2m و B كتلته 3m على مستوى مائل خشن tanα=3/4. μ=1/2. A يتحرك لأعلى. (أ) معادلات الحركة. (ب) التسارع بدلالة g. (ج) القوة على البكرة. (د) كيف استخدمت أن البكرة ملساء؟',en:'Particle A mass 2m and B mass 3m on rough inclined plane tanα=3/4. μ=1/2. A moves up. (a) Equations of motion. (b) Acceleration in terms of g. (c) Force on pulley. (d) How did you use smooth pulley?'},m:14,a:'depends',e:{ar:'(أ) قانون نيوتن الثاني (ب) حل النظام (ج) محصلة التوترات (د) التوتر متساوٍ على الجانبين',en:'(a) Newton\'s second law (b) Solve system (c) Resultant of tensions (d) Tension equal on both sides'}},
+    {q:{ar:'سفينة تغادر ميناء موضع (-2i+9j) كم. عند 7:36 موضعها (4i+6j) كم. (أ) أثبت السرعة (10i-5j) كم/س. (ب) متجه الموضع بعد t ساعات. منارة شرق السفينة عند 8:48 وشمال شرق عند 9:00. (ج) متجه موضع المنارة. (د) متجه موضع السفينة عندما تكون جنوب المنارة.',en:'Ship leaves port at (-2i+9j) km. At 7:36 position (4i+6j) km. (a) Show velocity (10i-5j) km/h. (b) Position vector after t hours. Lighthouse due east at 8:48 and NE at 9:00. (c) Position vector of lighthouse. (d) Position vector when ship is due south of lighthouse.'},m:12,a:'depends',e:{ar:'(أ) v=r/t (ب) r=r₀+vt (ج-د) حل نظام متجهات',en:'(a) v=r/t (b) r=r₀+vt (c-d) Solve vector system'}}
+  ]}
+];
+
+/* ═══════════════════════ ENGINE (Identical Logic) ═══════════════════════ */
+function buildQuestionIndex() {
+  allQuestions = [];
+  let totalCount = 0;
+  examData.forEach(p => {
+    p.questions.forEach((q, i) => {
+      allQuestions.push({paperId: p.id, questionIndex: i, id: `${p.id}-q${i}`});
+      totalCount++;
+    });
+  });
+  document.getElementById('total-questions-count').textContent = totalCount;
+}
+
+function saveState() {
+  const state = {
+    answers: {},
+    studentInfo: {
+      name: document.getElementById('studentName').value,
+      class: document.getElementById('studentClass').value,
+      date: document.getElementById('examDate').value
+    },
+    lang: currentLang,
+    darkMode: document.documentElement.classList.contains('dark'),
+    timeRemaining: timeRemaining
+  };
+  document.querySelectorAll('.answer-input').forEach(i => {
+    const c = i.closest('.question-card');
+    if (c) state.answers[c.id] = i.value;
+  });
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : null;
+  } catch(e) { return null; }
+}
+
+function restoreState(state) {
+  if (!state) return;
+  if (state.answers) {
+    document.querySelectorAll('.answer-input').forEach(i => {
+      const c = i.closest('.question-card');
+      if (c && state.answers[c.id] !== undefined) {
+        i.value = state.answers[c.id];
+        checkAnswer(i);
+      }
+    });
+  }
+  if (state.studentInfo) {
+    if (state.studentInfo.name) document.getElementById('studentName').value = state.studentInfo.name;
+    if (state.studentInfo.class) document.getElementById('studentClass').value = state.studentInfo.class;
+    if (state.studentInfo.date) document.getElementById('examDate').value = state.studentInfo.date;
+  }
+  if (state.darkMode) toggleDarkMode(true);
+  if (state.timeRemaining && state.timeRemaining > 0) timeRemaining = state.timeRemaining;
+}
+
+function saveStudentInfo() { saveState(); }
+
+function renderSidebar() {
+  const sb = document.getElementById('sidebar');
+  let html = `<div class="sidebar-title">${T.sidebar_title[currentLang]}</div>`;
+  examData.forEach(p => {
+    const answeredCount = countAnsweredInPaper(p.id);
+    html += `<div class="sidebar-session">${p.title[currentLang]} <span class="answered-counter">${answeredCount}/${p.questions.length}</span></div>`;
+    p.questions.forEach((q, i) => {
+      const qId = `${p.id}-q${i}`;
+      const card = document.getElementById(qId);
+      let statusClass = '';
+      if (card) {
+        if (card.classList.contains('correct')) statusClass = 'answered correct';
+        else if (card.classList.contains('incorrect')) statusClass = 'answered incorrect';
+        else if (card.querySelector('.answer-input')?.value) statusClass = 'answered';
+      }
+      html += `<a href="#${qId}" class="sidebar-link ${statusClass}">${T.q_word[currentLang]} ${i+1} (${q.m}${T.marks[currentLang].charAt(0)})</a>`;
+    });
+  });
+  sb.innerHTML = html;
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function renderExam() {
+  const c = document.getElementById('exam-content');
+  let html = '';
+  examData.forEach(p => {
+    html += `<section id="${p.id}" class="page-break">
+      <div class="section-header" style="background:linear-gradient(135deg,${p.color},${p.color}cc);">
+        <h2><span class="paper-badge">📄 ${p.title[currentLang]}</span>
+        <span style="opacity:0.9;font-size:0.8rem;">${p.code[currentLang]}</span>
+        — ${p.questions.length} ${T.questions_word[currentLang]}</h2>
+      </div>`;
+    p.questions.forEach((q, i) => {
+      const qId = `${p.id}-q${i}`;
+      const svgHtml = q.svg && SVG_FIGURES[q.svg] ? SVG_FIGURES[q.svg] : '';
+      html += `<div class="question-card" id="${qId}">
+        <p style="margin:0 0 6px;">
+          <strong>${T.q_word[currentLang]} ${i+1}.</strong>
+          ${escapeHtml(q.q[currentLang])}
+          <span class="marks-badge">${q.m} ${T.marks[currentLang]}</span>
+        </p>
+        ${svgHtml}
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px;">
+          <input type="text" class="answer-input" data-answer="${escapeHtml(q.a)}" data-paper="${p.id}"
+                 placeholder="${T.answer_ph[currentLang]}" oninput="handleAnswerInput(this)">
+          <button class="reveal-btn" onclick="toggleSubAnswer(this)">👁️</button>
+        </div>
+        <div class="answer-box hidden">✅ ${escapeHtml(q.e[currentLang])}</div>
+      </div>`;
+    });
+    html += `</section>`;
+  });
+  c.innerHTML = html;
+  document.querySelectorAll('.svg-caption').forEach(el => {
+    el.innerHTML = currentLang === 'ar' ? el.getAttribute('data-cap-ar') : el.getAttribute('data-cap-en');
+  });
+}
+
+function setLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.body.classList.toggle('en-mode', lang === 'en');
+  const elements = {
+    'time-label':'time_label','st-papers':'st_papers','st-questions':'st_questions',
+    'st-answered':'st_answered','st-marks':'st_marks','btn-toggle':'btn_toggle',
+    'btn-print':'btn_print','btn-expand':'btn_expand','btn-collapse':'btn_collapse',
+    'btn-submit':'btn_submit','btn-export':'btn_export','btn-reset':'btn_reset',
+    'btn-share':'btn_share','h-title':'h_title','h-sub':'h_sub','h-papers':'h_papers',
+    'h-warn':'h_warn','res-title':'res_title','rl-name':'rl_name','rl-date':'rl_date',
+    'rl-total':'rl_total','rl-rate':'rl_rate','btn-printres':'btn_printres',
+    'modal-title':'reset_title','modal-message':'reset_message'
+  };
+  Object.entries(elements).forEach(([id, key]) => {
+    const el = document.getElementById(id);
+    if (el && T[key]) el.innerHTML = T[key][lang];
+  });
+  document.getElementById('studentName').placeholder = T.ph_name[lang];
+  document.getElementById('studentClass').placeholder = T.ph_class[lang];
+  document.getElementById('examDate').placeholder = T.ph_date[lang];
+  const st = {};
+  document.querySelectorAll('.answer-input').forEach(i => {
+    const c = i.closest('.question-card');
+    if (c) st[c.id] = i.value;
+  });
+  renderSidebar(); renderExam();
+  document.querySelectorAll('.answer-input').forEach(i => {
+    const c = i.closest('.question-card');
+    if (c && st[c.id] !== undefined) {
+      i.value = st[c.id];
+      checkAnswer(i);
+    }
+  });
+  updateProgress();
+  saveState();
+}
+
+function toggleSubAnswer(btn) {
+  const ab = btn.closest('.question-card').querySelector('.answer-box');
+  if (ab) ab.classList.toggle('hidden');
+}
+function toggleAllAnswers() {
+  answersVisible = !answersVisible;
+  document.querySelectorAll('.answer-box').forEach(el => el.classList.toggle('hidden', !answersVisible));
+}
+function scrollToTop() { window.scrollTo({top: 0, behavior: 'smooth'}); }
+function collapseAll() { document.querySelectorAll('.answer-box').forEach(b => b.classList.add('hidden')); answersVisible = false; }
+function expandAll() { document.querySelectorAll('.answer-box').forEach(b => b.classList.remove('hidden')); answersVisible = true; }
+
+function toggleDarkMode(forceOn) {
+  const isDark = document.documentElement.classList.contains('dark');
+  if (forceOn !== undefined) document.documentElement.classList.toggle('dark', forceOn);
+  else document.documentElement.classList.toggle('dark', !isDark);
+  const darkBtn = document.getElementById('darkModeBtn');
+  if (darkBtn) darkBtn.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+  saveState();
+}
+
+function showToast(message, duration = 2000) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), duration);
+}
+
+function confirmReset() { document.getElementById('resetModal').classList.add('show'); }
+function closeModal() { document.getElementById('resetModal').classList.remove('show'); }
+
+function resetExam() {
+  document.querySelectorAll('.answer-input').forEach(i => {
+    i.value = '';
+    i.classList.remove('is-correct', 'is-incorrect');
+    const card = i.closest('.question-card');
+    if (card) card.classList.remove('correct', 'incorrect');
+  });
+  document.getElementById('studentName').value = '';
+  document.getElementById('studentClass').value = '';
+  document.getElementById('examDate').value = '';
+  document.getElementById('results-panel').classList.add('hidden');
+  collapseAll();
+  updateProgress();
+  saveState();
+  renderSidebar();
+  closeModal();
+  showToast(T.reset_success[currentLang]);
+}
+
+function exportData() {
+  const state = loadState() || {answers: {}, studentInfo: {}};
+  document.querySelectorAll('.answer-input').forEach(i => {
+    const c = i.closest('.question-card');
+    if (c) state.answers[c.id] = i.value;
+  });
+  state.studentInfo = {
+    name: document.getElementById('studentName').value,
+    class: document.getElementById('studentClass').value,
+    date: document.getElementById('examDate').value
+  };
+  state.exportDate = new Date().toISOString();
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Edexcel_IAL_Math_2021_${new Date().toISOString().split('T')[0]}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast(T.export_success[currentLang]);
+}
+
+function normalize(s) {
+  if (!s) return '';
+  return s.toLowerCase().replace(/\s+/g, '').replace(/[×*]/g, '*').replace(/[−]/g, '-')
+    .replace(/،/g, ',').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3')
+    .replace(/√/g, 'sqrt').replace(/π/g, 'pi').replace(/∛/g, 'cbrt').replace(/%/g,'')
+    .replace(/\[/g,'').replace(/\]/g,'').replace(/\(/g,'').replace(/\)/g,'');
+}
+
+function checkAnswer(input) {
+  const correct = input.dataset.answer;
+  const user = input.value.trim();
+  const card = input.closest('.question-card');
+  if (!correct || correct === 'shown' || correct === 'depends' || correct === 'construction' || correct === 'proof' || correct === 'tree' || correct === 'drawing' || correct === 'coords' || correct === 'description' || !user) {
+    card.classList.remove('correct', 'incorrect');
+    input.classList.remove('is-correct', 'is-incorrect');
+    updateProgress(); renderSidebar(); return;
+  }
+  const cn = normalize(correct);
+  const un = normalize(user);
+  const parts = cn.split(',').map(p => p.trim()).filter(p => p.length > 0);
+  let isCorrect = false;
+  if (un === cn) isCorrect = true;
+  if (!isCorrect) {
+    const userParts = un.split(',').map(p => p.trim()).filter(p => p.length > 0);
+    if (userParts.length > 0 && userParts.every(up => parts.some(cp => up === cp || cp.includes(up) || up.includes(cp)))) {
+      isCorrect = true;
+    }
+  }
+  if (!isCorrect) {
+    const userNum = parseFloat(un);
+    if (!isNaN(userNum)) {
+      for (const part of parts) {
+        const partNum = parseFloat(part);
+        if (!isNaN(partNum)) {
+          const tolerance = Math.abs(partNum * 0.02) + 0.01;
+          if (Math.abs(userNum - partNum) <= tolerance) { isCorrect = true; break; }
+        }
+      }
+    }
+  }
+  if (isCorrect) {
+    card.classList.add('correct'); card.classList.remove('incorrect');
+    input.classList.add('is-correct'); input.classList.remove('is-incorrect');
+  } else {
+    card.classList.add('incorrect'); card.classList.remove('correct');
+    input.classList.add('is-incorrect'); input.classList.remove('is-correct');
+  }
+  updateProgress(); renderSidebar(); saveState();
+}
+
+function handleAnswerInput(input) { checkAnswer(input); }
+
+function countAnsweredInPaper(paperId) {
+  let count = 0;
+  document.querySelectorAll(`.answer-input[data-paper="${paperId}"]`).forEach(i => {
+    if (i.value.trim()) count++;
+  });
+  return count;
+}
+
+function updateProgress() {
+  const inputs = document.querySelectorAll('.answer-input');
+  let answered = 0;
+  inputs.forEach(i => { if (i.value.trim()) answered++; });
+  const pct = inputs.length > 0 ? Math.round(answered / inputs.length * 100) : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = pct + '%';
+  document.getElementById('answered-count').textContent = answered;
+}
+
+function navigateQuestion(direction) {
+  if (allQuestions.length === 0) return;
+  currentQuestionIndex = (currentQuestionIndex + direction + allQuestions.length) % allQuestions.length;
+  const q = allQuestions[currentQuestionIndex];
+  const el = document.getElementById(q.id);
+  if (el) {
+    el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    el.classList.add('ring-2', 'ring-indigo-400');
+    setTimeout(() => el.classList.remove('ring-2', 'ring-indigo-400'), 1500);
+  }
+}
+
+function gradeExam() {
+  let totalCorrect = 0, totalQ = 0, totalMarks = 0, earnedMarks = 0;
+  document.querySelectorAll('.answer-input').forEach(input => {
+    totalQ++;
+    const card = input.closest('.question-card');
+    const correct = input.dataset.answer;
+    const user = input.value.trim();
+    const marks = parseInt(card.querySelector('.marks-badge').textContent);
+    totalMarks += marks;
+    if (correct && correct !== 'shown' && correct !== 'depends' && correct !== 'construction' && correct !== 'proof' && correct !== 'tree' && correct !== 'drawing' && correct !== 'coords' && correct !== 'description' && user) {
+      const cn = normalize(correct);
+      const un = normalize(user);
+      const parts = cn.split(',').map(p => p.trim()).filter(p => p.length > 0);
+      let isCorrect = false;
+      if (un === cn) isCorrect = true;
+      if (!isCorrect) {
+        const userParts = un.split(',').map(p => p.trim()).filter(p => p.length > 0);
+        if (userParts.length > 0 && userParts.every(up => parts.some(cp => up === cp || cp.includes(up) || up.includes(cp)))) {
+          isCorrect = true;
+        }
+      }
+      if (!isCorrect) {
+        const userNum = parseFloat(un);
+        if (!isNaN(userNum)) {
+          for (const part of parts) {
+            const partNum = parseFloat(part);
+            if (!isNaN(partNum)) {
+              const tolerance = Math.abs(partNum * 0.02) + 0.01;
+              if (Math.abs(userNum - partNum) <= tolerance) { isCorrect = true; break; }
+            }
+          }
+        }
+      }
+      if (isCorrect) {
+        totalCorrect++;
+        earnedMarks += marks;
+        if (card) { card.classList.add('correct'); card.classList.remove('incorrect'); }
+      } else {
+        if (card) { card.classList.add('incorrect'); card.classList.remove('correct'); }
+      }
+    }
+  });
+  const score = totalMarks > 0 ? Math.round(earnedMarks / totalMarks * 100) : 0;
+  document.getElementById('res-name').textContent = document.getElementById('studentName').value || T.student_default[currentLang];
+  document.getElementById('res-date').textContent = document.getElementById('examDate').value || new Date().toLocaleDateString();
+  document.getElementById('res-total').textContent = `${earnedMarks} / ${totalMarks}`;
+  document.getElementById('success-percent').textContent = score + '%';
+  const badge = document.getElementById('success-badge');
+  if (score >= 90) { badge.textContent = T.grade_excellent[currentLang]; badge.className = 'success-badge grade-excellent'; }
+  else if (score >= 75) { badge.textContent = T.grade_good[currentLang]; badge.className = 'success-badge grade-good'; }
+  else if (score >= 50) { badge.textContent = T.grade_pass[currentLang]; badge.className = 'success-badge grade-pass'; }
+  else { badge.textContent = T.grade_fail[currentLang]; badge.className = 'success-badge grade-fail'; }
+  document.getElementById('results-panel').classList.remove('hidden');
+  document.getElementById('results-panel').scrollIntoView({behavior: 'smooth'});
+  renderSidebar();
+}
+
+function shareResults() {
+  const name = document.getElementById('res-name').textContent;
+  const total = document.getElementById('res-total').textContent;
+  const percent = document.getElementById('success-percent').textContent;
+  const badge = document.getElementById('success-badge').textContent;
+  const text = `🎓 نتائج Edexcel IAL Math 2021\n👤 ${name}\n📊 ${total} (${percent})\n🏆 ${badge}\n\nPrepared by Mr. Mohammed Hesham`;
+  if (navigator.share) {
+    navigator.share({title: 'نتائج الامتحان', text: text}).catch(() => copyToClipboard(text));
+  } else { copyToClipboard(text); }
+}
+
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text).then(() => showToast(T.copy_success[currentLang])).catch(() => {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    try { document.execCommand('copy'); showToast(T.copy_success[currentLang]); } catch(e) {}
+    document.body.removeChild(textarea);
+  });
+}
+
+function formatTime(seconds) {
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = seconds % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function updateTimerDisplay() {
+  const display = document.getElementById('timerDisplay');
+  if (display) {
+    display.textContent = formatTime(timeRemaining);
+    if (timeRemaining <= 600) display.classList.add('warning');
+    else display.classList.remove('warning');
+  }
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    if (!timerRunning) return;
+    timeRemaining--;
+    updateTimerDisplay();
+    if (timeRemaining <= 0) {
+      clearInterval(timerInterval);
+      alert(T.timeup[currentLang]);
+      gradeExam();
+    }
+    if (timeRemaining % 30 === 0) saveState();
+  }, 1000);
+}
+
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  const btn = document.getElementById('timerToggle');
+  if (btn) btn.textContent = timerRunning ? '⏸️' : '▶️';
+}
+
+document.addEventListener('click', function(e) {
+  if (e.target.matches('a[href^="#"]')) {
+    e.preventDefault();
+    const href = e.target.getAttribute('href');
+    if (href && href.length > 1) {
+      const target = document.querySelector(href);
+      if (target) {
+        target.scrollIntoView({behavior: 'smooth', block: 'start'});
+        const qId = href.substring(1);
+        const idx = allQuestions.findIndex(q => q.id === qId);
+        if (idx !== -1) currentQuestionIndex = idx;
+      }
+    }
+  }
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.altKey && e.key === 'ArrowLeft') { navigateQuestion(currentLang === 'ar' ? 1 : -1); e.preventDefault(); }
+  if (e.altKey && e.key === 'ArrowRight') { navigateQuestion(currentLang === 'ar' ? -1 : 1); e.preventDefault(); }
+  if (e.ctrlKey && e.key === 's') { saveState(); showToast(T.save_success[currentLang]); e.preventDefault(); }
+});
+
+setInterval(saveState, 10000);
+window.addEventListener('beforeunload', saveState);
+
+window.addEventListener('DOMContentLoaded', () => {
+  buildQuestionIndex();
+  renderSidebar();
+  renderExam();
+  const savedState = loadState();
+  if (savedState) {
+    restoreState(savedState);
+    if (savedState.lang) setLanguage(savedState.lang);
+  }
+  startTimer();
+  updateProgress();
+});
+</script>
+</body>
+</html>
